@@ -1,19 +1,19 @@
 # FluentBridge
 
-FluentBridge displays two English speech streams in separate panels with their
-French translations. This Windows desktop sample creates both voices locally.
-The labels Microphone and System identify two synthetic inputs. The app never
-opens a microphone, records desktop audio or sends speech to a cloud service.
+FluentBridge is an existing speech translation project. This Windows desktop
+sample starts a clean Git history for public study and reuse. It shows how
+the C++/Qt client and Python backend turn two audio streams into separate
+English transcripts and French translations.
 
-FluentBridge is an existing project with a development history that predates
-this sample. This clean edition starts a fresh Git history. It was prepared
-for public review and independent study by people exploring similar systems.
+Both inputs are synthetic. Microphone and System are channel labels. The
+sample generates speech locally and never opens a microphone, records desktop
+audio or sends speech to a cloud service.
 
-The C++/Qt client sends audio to Python over local UDP. Python runs Windows
-Speech recognition, looks up translations and sends updates back over a
-WebSocket. Each scenario fixes the input phrases and the translation rules.
-The installed voices and recognizer can affect the audio, interim hypotheses
-and final results. The table below shows the expected results.
+Each scenario fixes the two input phrases. Windows Speech recognizes the
+received audio against a four-phrase grammar. A fixed dictionary supplies
+the French translations. The scenarios and dictionary are deterministic.
+Installed voices and the recognizer can change the audio, interim hypotheses,
+timing and final results. The table below gives the expected results.
 
 The app needs no configuration file, secrets or credentials. Never put API
 keys or recordings in this repository.
@@ -50,6 +50,9 @@ In PowerShell at the repository root, create the local Python environment.
 Choose a short writable Conan cache path. If the cache already contains the
 locked packages, use `--offline` on the build command. See [BUILD.md](BUILD.md)
 for toolchain details and cold-cache costs.
+
+The verified Windows build used an existing Conan cache. A build starting
+from an empty cache has not been verified.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -126,9 +129,31 @@ Qt may report `No functional TLS backend was found` on the desktop. The
 sample uses a plain WebSocket on loopback only. Secure WebSockets and remote
 connections are outside the tested workflow.
 
-## Licensing and dependencies
+## License and reuse
 
-This edition supplies no project license and makes no claim of open-source
-reuse rights. Third-party dependencies, including Qt, Windows Speech,
-pythonnet, websockets and Conan, are installed separately and remain under
-their own terms.
+The [MIT License](LICENSE) covers the project-authored source code and
+documentation in this sample. Keep the copyright and permission notices
+with copies or substantial portions of the software.
+
+### Third-party dependencies
+
+The following components are installed separately and retain their own
+terms. The links identify upstream notices or package metadata for the
+[Python requirements](requirements.txt) and [native build](conanfile.txt).
+
+| Component | License or terms |
+| --- | --- |
+| Qt 6.6.0 Core, GUI, Widgets, Network, WebSockets and platform plugins | [Qt licensing](https://doc.qt.io/qt-6/licensing.html), [WebSockets terms](https://doc.qt.io/qt-6/qtwebsockets-index.html) and [third-party notices](https://doc.qt.io/qt-6/licenses-used-in-qt.html). Check the LGPL, GPL or commercial terms applicable to the installed modules. |
+| CPython 3.12 | [Python license and incorporated software notices](https://docs.python.org/3.12/license.html) |
+| [websockets 15.0.1](https://pypi.org/project/websockets/15.0.1/) and [pycparser 3.12](https://pypi.org/project/pycparser/3.12/) | BSD-3-Clause |
+| [pythonnet 3.0.5](https://pypi.org/project/pythonnet/3.0.5/) and [clr_loader 0.2.10](https://pypi.org/project/clr-loader/0.2.10/) | MIT |
+| [cffi 2.1.1](https://pypi.org/project/cffi/2.1.1/) | MIT-0 |
+| Conan 2.25.2, CMake and Ninja | [Conan MIT](https://github.com/conan-io/conan/blob/develop2/LICENSE.md), [CMake BSD-3-Clause](https://cmake.org/licensing/) and [Ninja Apache-2.0](https://github.com/ninja-build/ninja/blob/master/COPYING) |
+| Windows, .NET Framework, System.Speech, voices and fonts | [Microsoft product terms](https://www.microsoft.com/en-us/useterms) for the installed components |
+| Visual Studio Build Tools, MSVC and Windows SDK | [Visual Studio license terms](https://visualstudio.microsoft.com/license-terms/) and the applicable SDK terms |
+
+This repository contains source files only. The build copies Qt DLLs and
+plugins into the local build directory. The project's MIT license grants
+no rights to redistribute those files, Windows components or other third-party
+software. Before sharing a binary, check the notices and distribution terms
+for the exact packages, plugins and transitive dependencies in your build.
