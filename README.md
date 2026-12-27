@@ -5,6 +5,19 @@ French translations. This Windows desktop sample creates both voices locally.
 The labels Microphone and System identify two synthetic inputs. The app never
 opens a microphone, records desktop audio or sends speech to a cloud service.
 
+FluentBridge is an existing project with a development history that predates
+this sample. This clean edition starts a fresh Git history. It was prepared
+for public review and independent study by people exploring similar systems.
+
+The C++/Qt client sends audio to Python over local UDP. Python runs Windows
+Speech recognition, looks up translations and sends updates back over a
+WebSocket. Each scenario fixes the input phrases and the translation rules.
+The installed voices and recognizer can affect the audio, interim hypotheses
+and final results. The table below shows the expected results.
+
+The app needs no configuration file, secrets or credentials. Never put API
+keys or recordings in this repository.
+
 ## What you will see
 
 Run the desktop app and watch each panel change from Waiting to Interim to
@@ -98,6 +111,8 @@ This sample covers one short utterance per source. Its four phrases are the
 entire recognition grammar. It does not translate arbitrary speech, capture
 live devices, retain conversation history or connect to remote peers. Temporary
 speech files are scoped to a session. Screenshots are written only on request.
+The checks cover synthetic audio only. Live microphone and system audio
+capture have not been verified in this edition.
 
 If speech initialization fails, check the Windows desktop en-US language,
 speech and voice components and use a normal desktop session. A restricted
@@ -106,3 +121,14 @@ platform plugin cannot load, follow the [native build diagnostics](BUILD.md).
 If a check fails, compare the final events with the table above and keep the
 terminal error. A missing interim event, incomplete packet stream or unexpected
 recognized phrase fails the check.
+
+Qt may report `No functional TLS backend was found` on the desktop. The
+sample uses a plain WebSocket on loopback only. Secure WebSockets and remote
+connections are outside the tested workflow.
+
+## Licensing and dependencies
+
+This edition supplies no project license and makes no claim of open-source
+reuse rights. Third-party dependencies, including Qt, Windows Speech,
+pythonnet, websockets and Conan, are installed separately and remain under
+their own terms.
