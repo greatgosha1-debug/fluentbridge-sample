@@ -1,0 +1,18 @@
+[settings]
+os=Windows
+arch=x86_64
+compiler=msvc
+compiler.version=194
+compiler.runtime=dynamic
+compiler.runtime_type=Release
+compiler.cppstd=23
+build_type=Release
+
+[conf]
+tools.cmake.cmaketoolchain:generator=Ninja
+tools.microsoft.msbuild:vs_version=17
+tools.cmake.cmaketoolchain:user_presets=
+
+[replace_requires]
+# Qt requests Brotli 1.1.0, but this dependency graph also needs FreeType's 1.1.1 minimum.
+brotli/1.1.0: brotli/1.1.1

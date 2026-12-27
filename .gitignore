@@ -1,0 +1,14 @@
+# Local tooling, generated build products and ephemeral sample runs
+/build/
+/.venv/
+/.conan2/
+/CMakeUserPresets.json
+__pycache__/
+*.py[cod]
+*.wav
+*.log
+*.png
+.env
+.env.*
+.vs/
+.vscode/

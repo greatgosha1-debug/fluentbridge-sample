@@ -1,0 +1,15 @@
+[requires]
+qt/6.6.0
+
+[options]
+# Keep the Windows Qt package variant used by the audio and transcript clients.
+qt/*:qtmultimedia=True
+qt/*:shared=True
+qt/*:qtwebsockets=True
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[layout]
+cmake_layout
